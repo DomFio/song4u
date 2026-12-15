@@ -17,6 +17,35 @@ def init_db():
     conn.close()
 
 
+def save_play(conn, rows):
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO tracks (track_id, name, duration_ms, explicit, album_name)
+        VALUES (:track_id, :name, :duration_ms, :explicit, :album_name)
+        """,
+        rows["track"],
+    )
+    conn.executemany(
+        "INSERT OR IGNORE INTO artists (artist_id, name) VALUES (:artist_id, :name)",
+        rows["artists"],
+    )
+    conn.executemany(
+        """
+        INSERT OR IGNORE INTO track_artists (track_id, artist_id, position)
+        VALUES (:track_id, :artist_id, :position)
+        """,
+        rows["track_artists"],
+    )
+    cursor = conn.execute(
+        """
+        INSERT OR IGNORE INTO plays (played_at, track_id, context_type, context_uri)
+        VALUES (:played_at, :track_id, :context_type, :context_uri)
+        """,
+        rows["play"],
+    )
+    return cursor.rowcount == 1
+
+
 if __name__ == "__main__":
     init_db()
     print("Database ready:", DB_FILE)
