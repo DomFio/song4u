@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.song4u.logger</string>
+
+    <key>ProgramArguments</key>
+    <array>
+        <string>/Users/dom/Desktop/Code/Song4u/.venv/bin/python</string>
+        <string>/Users/dom/Desktop/Code/Song4u/logger.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/dom/Desktop/Code/Song4u</string>
+
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <true/>
+
+    <key>StandardOutPath</key>
+    <string>/Users/dom/Library/Logs/song4u-logger.log</string>
+    <key>StandardErrorPath</key>
+    <string>/Users/dom/Library/Logs/song4u-logger.log</string>
+</dict>
+</plist>

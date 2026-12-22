@@ -1,3 +1,5 @@
+from datetime import datetime
+
 import db
 import spotify
 
@@ -63,4 +65,4 @@ def run():
 if __name__ == "__main__":
     db.init_db()
     fetched, new = run()
-    print(f"Fetched {fetched} plays, saved {new} new")
+    print(f"{datetime.now():%Y-%m-%d %H:%M} | fetched {fetched}, saved {new} new")
