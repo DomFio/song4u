@@ -5,14 +5,14 @@ DB_FILE = Path("song4u.db")
 SCHEMA_FILE = Path("schema.sql")
 
 
-def get_connection():
-    conn = sqlite3.connect(DB_FILE)
+def get_connection(path=DB_FILE):
+    conn = sqlite3.connect(path)
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
 
-def init_db():
-    conn = get_connection()
+def init_db(path=DB_FILE):
+    conn = get_connection(path)
     conn.executescript(SCHEMA_FILE.read_text())
     conn.close()
 
