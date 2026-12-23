@@ -28,3 +28,9 @@ def test_replayed_song_is_stored_once(conn, fake_play):
     assert count_rows(conn, "tracks") == 1
     assert count_rows(conn, "artists") == 2
     assert count_rows(conn, "track_artists") == 2
+
+
+def test_plays_readable_view(conn, fake_play):
+    db.save_play(conn, parse_play(fake_play))
+    row = conn.execute("SELECT song, artist, album, duration FROM plays_readable").fetchone()
+    assert row == ("Test Song", "Main Artist", "Test Album", "3:33")
