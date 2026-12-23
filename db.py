@@ -3,6 +3,7 @@ from pathlib import Path
 
 DB_FILE = Path("song4u.db")
 SCHEMA_FILE = Path("schema.sql")
+MIGRATIONS_DIR = Path("migrations")
 
 
 def get_connection(path=DB_FILE):
@@ -14,7 +15,22 @@ def get_connection(path=DB_FILE):
 def init_db(path=DB_FILE):
     conn = get_connection(path)
     conn.executescript(SCHEMA_FILE.read_text())
+    run_migrations(conn)
     conn.close()
+
+
+def run_migrations(conn):
+    current_version = conn.execute("PRAGMA user_version").fetchone()[0]
+
+    for migration_file in sorted(MIGRATIONS_DIR.glob("*.sql")):
+        version = int(migration_file.name.split("_")[0])
+        if version <= current_version:
+            continue
+
+        conn.executescript(
+            f"BEGIN; {migration_file.read_text()} PRAGMA user_version = {version}; COMMIT;"
+        )
+        print(f"Applied migration {migration_file.name}")
 
 
 def save_play(conn, rows):

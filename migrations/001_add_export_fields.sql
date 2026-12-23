@@ -1,0 +1,9 @@
+ALTER TABLE plays ADD COLUMN ms_played INTEGER;
+ALTER TABLE plays ADD COLUMN reason_start TEXT;
+ALTER TABLE plays ADD COLUMN reason_end TEXT;
+ALTER TABLE plays ADD COLUMN skipped INTEGER;
+ALTER TABLE plays ADD COLUMN shuffle INTEGER;
+ALTER TABLE plays ADD COLUMN platform TEXT;
+ALTER TABLE plays ADD COLUMN source TEXT NOT NULL DEFAULT 'logger';
+
+ALTER TABLE tracks ADD COLUMN album_artist_name TEXT;
