@@ -9,6 +9,9 @@ Ideas to use when building the song4u recommender.
 - `trackdone` on shuffle: weaker signal; it just happened to come on.
 - Quick `fwdbtn` (skip within a few seconds): negative signal.
 - `ms_played` vs. song length: how much of the song I actually listened to.
+- Logger plays have no real listen time, so estimate it from the gap until the next play
+  started, capped at the song's length. Marked as an estimate (`listened_is_estimate = 1`)
+  so it can be weighted less than real export data.
 
 ## Artist grade
 - Track skips and replays per artist.

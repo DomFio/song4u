@@ -34,3 +34,32 @@ def test_plays_readable_view(conn, fake_play):
     db.save_play(conn, parse_play(fake_play))
     row = conn.execute("SELECT song, artist, album, duration FROM plays_readable").fetchone()
     assert row == ("Test Song", "Main Artist", "Test Album", "3:33")
+
+
+def test_plays_readable_falls_back_to_album_artist(conn):
+    conn.execute(
+        "INSERT INTO tracks (track_id, name, album_name, album_artist_name) "
+        "VALUES ('t2', 'Imported Song', 'Old Album', 'Old Artist')"
+    )
+    conn.execute(
+        "INSERT INTO plays (played_at, track_id, ms_played, source) "
+        "VALUES ('2019-05-02T10:00:00.000Z', 't2', 95608, 'export')"
+    )
+    row = conn.execute(
+        "SELECT song, artist, duration, listened, source FROM plays_readable"
+    ).fetchone()
+    assert row == ("Imported Song", "Old Artist", None, "1:35", "export")
+
+
+def test_listened_is_estimated_from_gap_and_capped(conn, fake_play):
+    # Song is 3:33 long. The next play starts 30s later, the one after that 10 min later.
+    first = fake_play
+    second = {**fake_play, "played_at": "2026-12-15T05:13:15.881Z"}
+    third = {**fake_play, "played_at": "2026-12-15T05:23:15.881Z"}
+    for play in (first, second, third):
+        db.save_play(conn, parse_play(play))
+
+    rows = conn.execute(
+        "SELECT listened, listened_is_estimate FROM plays_readable ORDER BY played"
+    ).fetchall()
+    assert rows == [("0:30", 1), ("3:33", 1), (None, 0)]

@@ -4,6 +4,7 @@ from pathlib import Path
 DB_FILE = Path("song4u.db")
 SCHEMA_FILE = Path("schema.sql")
 MIGRATIONS_DIR = Path("migrations")
+VIEWS_FILE = Path("views.sql")
 
 
 def get_connection(path=DB_FILE):
@@ -16,6 +17,7 @@ def init_db(path=DB_FILE):
     conn = get_connection(path)
     conn.executescript(SCHEMA_FILE.read_text())
     run_migrations(conn)
+    conn.executescript(VIEWS_FILE.read_text())
     conn.close()
 
 
