@@ -64,6 +64,28 @@ def save_play(conn, rows):
     return cursor.rowcount == 1
 
 
+def save_export_play(conn, rows):
+    conn.execute(
+        """
+        INSERT OR IGNORE INTO tracks (track_id, name, album_name, album_artist_name)
+        VALUES (:track_id, :name, :album_name, :album_artist_name)
+        """,
+        rows["track"],
+    )
+    cursor = conn.execute(
+        """
+        INSERT OR IGNORE INTO plays
+            (played_at, track_id, ms_played, reason_start, reason_end,
+             skipped, shuffle, platform, source)
+        VALUES
+            (:played_at, :track_id, :ms_played, :reason_start, :reason_end,
+             :skipped, :shuffle, :platform, :source)
+        """,
+        rows["play"],
+    )
+    return cursor.rowcount == 1
+
+
 if __name__ == "__main__":
     init_db()
     print("Database ready:", DB_FILE)

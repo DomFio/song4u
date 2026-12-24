@@ -63,3 +63,11 @@ def test_listened_is_estimated_from_gap_and_capped(conn, fake_play):
         "SELECT listened, listened_is_estimate FROM plays_readable ORDER BY played"
     ).fetchall()
     assert rows == [("0:30", 1), ("3:33", 1), (None, 0)]
+
+
+def test_different_songs_at_same_time_are_both_kept(conn, fake_play):
+    other_song = {**fake_play, "track": {**fake_play["track"], "id": "track2"}}
+    db.save_play(conn, parse_play(fake_play))
+    is_new = db.save_play(conn, parse_play(other_song))
+    assert is_new is True
+    assert count_rows(conn, "plays") == 2

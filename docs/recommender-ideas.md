@@ -12,6 +12,9 @@ Ideas to use when building the song4u recommender.
 - Logger plays have no real listen time, so estimate it from the gap until the next play
   started, capped at the song's length. Marked as an estimate (`listened_is_estimate = 1`)
   so it can be weighted less than real export data.
+- Skip bursts (several 0 ms plays in a row): don't count each one as a strong negative,
+  since it's more about my mood ("nothing sounds good") than the songs.
+  - The song that ends a skip burst may be a strong positive: it's what I settled on.
 
 ## Artist grade
 - Track skips and replays per artist.
